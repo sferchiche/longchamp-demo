@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Longchamp — Le Roseau Top Handle</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+  <script src="shared.js"></script>
+  <style>
+    .product-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: calc(100vh - 120px);
+    }
+    .gallery {
+      background: var(--lc-cream);
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      border-right: 0.5px solid var(--lc-border);
+      position: sticky;
+      top: 60px;
+      height: calc(100vh - 60px);
+    }
+    .main-img {
+      flex: 1;
+      background: var(--lc-light);
+      border: 0.5px solid var(--lc-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s;
+    }
+    .thumbs {
+      display: flex;
+      gap: 10px;
+    }
+    .thumb {
+      width: 68px;
+      height: 68px;
+      background: var(--lc-light);
+      border: 0.5px solid var(--lc-border);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s;
+    }
+    .thumb.active { border-color: var(--lc-black); }
+    .thumb:hover { border-color: var(--lc-gray); }
+    .thumb-label {
+      font-size: 8px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--lc-gray);
+      font-family: 'Arial', sans-serif;
+      text-align: center;
+      margin-top: 4px;
+    }
+
+    .product-info {
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      overflow-y: auto;
+    }
+    .product-brand {
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: var(--lc-gray);
+      text-transform: uppercase;
+      font-family: 'Arial', sans-serif;
+    }
+    .product-title {
+      font-size: 26px;
+      color: var(--lc-black);
+      font-weight: 400;
+      line-height: 1.3;
+    }
+    .product-desc {
+      font-size: 13px;
+      color: var(--lc-gray);
+      line-height: 1.9;
+      font-family: 'Arial', sans-serif;
+    }
+    .price-row {
+      border-top: 0.5px solid var(--lc-border);
+      border-bottom: 0.5px solid var(--lc-border);
+      padding: 1rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .price-big { font-size: 22px; color: var(--lc-black); font-family: 'Arial', sans-serif; }
+    .price-note { font-size: 11px; color: var(--lc-gray); font-family: 'Arial', sans-serif; }
+    .color-label {
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: var(--lc-gray);
+      text-transform: uppercase;
+      font-family: 'Arial', sans-serif;
+    }
+    .color-name {
+      font-size: 12px;
+      color: var(--lc-black);
+      font-family: 'Arial', sans-serif;
+      display: inline;
+      margin-left: 8px;
+      font-style: italic;
+    }
+    .swatches {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .swatch {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: border-color 0.2s;
+      position: relative;
+    }
+    .swatch.active { border-color: var(--lc-black); }
+    .swatch:hover { border-color: var(--lc-gray); }
+    .swatch[title="Écru"] { border: 0.5px solid var(--lc-border); }
+    .swatch[title="Écru"].active { border: 2px solid var(--lc-black); }
+
+    .btn-wishlist {
+      background: transparent;
+      border: 0.5px solid var(--lc-black);
+      color: var(--lc-black);
+      padding: 15px 2rem;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-family: 'Arial', sans-serif;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+    .btn-wishlist:hover { background: var(--lc-cream); }
+    .btn-wishlist.wishlisted {
+      background: var(--lc-black);
+      color: #fff;
+    }
+    .btn-add {
+      background: var(--lc-black);
+      border: none;
+      color: #fff;
+      padding: 15px 2rem;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-family: 'Arial', sans-serif;
+      width: 100%;
+      transition: background 0.2s;
+    }
+    .btn-add:hover { background: #333; }
+
+    .accordion-item {
+      border-top: 0.5px solid var(--lc-border);
+    }
+    .accordion-header {
+      padding: 1rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-family: 'Arial', sans-serif;
+      color: var(--lc-black);
+    }
+    .accordion-body {
+      padding: 0 0 1rem;
+      font-size: 12px;
+      color: var(--lc-gray);
+      line-height: 1.8;
+      font-family: 'Arial', sans-serif;
+      display: none;
+    }
+    .accordion-body.open { display: block; }
+
+    /* SIGNAL COUNTER */
+    .signal-counter {
+      position: fixed;
+      bottom: 28px;
+      left: 28px;
+      background: var(--lc-black);
+      color: #fff;
+      padding: 10px 16px;
+      font-size: 11px;
+      font-family: 'Arial', sans-serif;
+      letter-spacing: 1px;
+      border-left: 3px solid var(--lc-gold);
+      opacity: 0;
+      transition: opacity 0.4s;
+      pointer-events: none;
+      z-index: 998;
+    }
+    .signal-counter.visible { opacity: 1; }
+    .signal-counter .dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--lc-gold);
+      margin-right: 8px;
+      animation: pulse 1.2s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">LONGCHAMP</a>
+  <div class="nav-links">
+    <a href="collection.html" class="active">Maroquinerie</a>
+    <a href="savoir-faire.html">Savoir-faire</a>
+    <a href="#">Nouveautés</a>
+    <a href="#">Boutiques</a>
+  </div>
+  <div class="nav-right">
+    <a href="#"><i class="ti ti-search nav-icon"></i></a>
+    <a href="#"><i class="ti ti-user nav-icon"></i></a>
+    <a href="#"><i class="ti ti-heart nav-icon" id="nav-heart"></i></a>
+    <a href="#"><i class="ti ti-shopping-bag nav-icon"></i></a>
+  </div>
+</nav>
+
+<div class="breadcrumb">
+  <a href="index.html">Accueil</a> &nbsp;/&nbsp;
+  <a href="collection.html">Le Roseau</a> &nbsp;/&nbsp;
+  <span id="breadcrumb-text">Top Handle Cognac</span>
+</div>
+
+<div class="product-layout">
+
+  <div class="gallery">
+    <div class="main-img" id="main-img">
+      <svg id="main-svg" width="260" height="300" viewBox="0 0 260 300">
+        <rect id="bag-body" x="40" y="75" width="180" height="168" rx="12" fill="#c4874a"/>
+        <rect id="bag-border" x="40" y="75" width="180" height="168" rx="12" fill="none" stroke="#d4a96a" stroke-width="1.5"/>
+        <rect id="bag-hl" x="80" y="38" width="30" height="45" rx="6" fill="none" stroke="#c4874a" stroke-width="2.5"/>
+        <rect id="bag-hr" x="150" y="38" width="30" height="45" rx="6" fill="none" stroke="#c4874a" stroke-width="2.5"/>
+        <ellipse id="bag-clasp" cx="130" cy="115" rx="20" ry="13" fill="#1a1a18"/>
+        <rect id="bag-bar" x="114" y="110" width="32" height="8" rx="4" fill="#d4a96a"/>
+        <line x1="52" y1="164" x2="208" y2="164" stroke="#d4a96a" stroke-width="0.5" opacity="0.35" id="bag-line"/>
+        <text x="130" y="198" text-anchor="middle" fill="#faf8f4" font-size="11" font-family="Arial" letter-spacing="3">LONGCHAMP</text>
+        <text x="130" y="216" text-anchor="middle" fill="#d4a96a" font-size="9" font-family="Arial" letter-spacing="2">PARIS</text>
+      </svg>
+    </div>
+    <div class="thumbs">
+      <div>
+        <div class="thumb active" id="thumb-0" onclick="setThumb(0)">
+          <svg width="44" height="50" viewBox="0 0 44 50">
+            <rect id="t0-body" x="4" y="12" width="36" height="34" rx="3" fill="#c4874a"/>
+            <ellipse cx="22" cy="24" rx="6" ry="4" fill="#1a1a18"/>
+          </svg>
+        </div>
+        <div class="thumb-label">Extérieur</div>
+      </div>
+      <div>
+        <div class="thumb" id="thumb-1" onclick="setThumb(1)">
+          <svg width="44" height="50" viewBox="0 0 44 50">
+            <rect x="4" y="8" width="36" height="38" rx="3" fill="#c4874a" opacity="0.4"/>
+            <rect x="10" y="16" width="24" height="22" rx="2" fill="#d4b88a" opacity="0.6"/>
+            <text x="22" y="30" text-anchor="middle" fill="#8a6040" font-size="5" font-family="Arial">INTÉRIEUR</text>
+          </svg>
+        </div>
+        <div class="thumb-label">Intérieur</div>
+      </div>
+      <div>
+        <div class="thumb" id="thumb-2" onclick="setThumb(2)">
+          <svg width="44" height="50" viewBox="0 0 44 50">
+            <ellipse cx="22" cy="26" rx="14" ry="10" fill="#1a1a18"/>
+            <rect x="14" y="23" width="16" height="5" rx="2.5" fill="#d4a96a"/>
+            <text x="22" y="42" text-anchor="middle" fill="#7a7a72" font-size="5" font-family="Arial">FERMOIR</text>
+          </svg>
+        </div>
+        <div class="thumb-label">Fermoir</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="product-info">
+    <div class="product-brand">Longchamp Paris</div>
+    <div id="signal-area"></div>
+    <h1 class="product-title" id="product-title">Le Roseau Top Handle<br>Cuir Cognac</h1>
+    <p class="product-desc">Sac à main en cuir de vachette grainé. Fermoir signature bambou laqué, double poignée rigide, bandoulière amovible. Une silhouette épurée qui incarne l'élégance contemporaine de la maison Longchamp. Fabriqué en France.</p>
+
+    <div class="price-row">
+      <div class="price-big" id="price-display">595 €</div>
+      <div class="price-note">Livraison offerte · Retour gratuit</div>
+    </div>
+
+    <div>
+      <div>
+        <span class="color-label">Coloris</span>
+        <span class="color-name" id="color-name">Cognac</span>
+      </div>
+      <div class="swatches">
+        <div class="swatch active" style="background:#c4874a" onclick="switchColor('cognac',this)" title="Cognac"></div>
+        <div class="swatch" style="background:#2a2a22" onclick="switchColor('noir',this)" title="Noir"></div>
+        <div class="swatch" style="background:#e8dcc8" onclick="switchColor('ecru',this)" title="Écru"></div>
+        <div class="swatch" style="background:#3a3a5a" onclick="switchColor('marine',this)" title="Marine"></div>
+        <div class="swatch" style="background:#7a4a3a" onclick="switchColor('bordeaux',this)" title="Bordeaux"></div>
+      </div>
+    </div>
+
+    <button class="btn-wishlist" id="wishlist-btn" onclick="toggleWishlist()">
+      <i class="ti ti-heart" id="wishlist-icon"></i>
+      <span id="wishlist-text">Ajouter à ma wishlist</span>
+    </button>
+    <button class="btn-add" onclick="showToast('Ajouté au panier')">Ajouter au panier</button>
+
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        Composition &amp; Dimensions
+        <i class="ti ti-plus"></i>
+      </div>
+      <div class="accordion-body">
+        Cuir de vachette grainé · Doublure textile ton sur ton · Fermoir bambou laqué noir · Bandoulière amovible réglable<br><br>
+        Dimensions : 28 × 20 × 10 cm · Hauteur poignée : 12 cm · Poids : 480 g
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        Livraison &amp; Retours
+        <i class="ti ti-plus"></i>
+      </div>
+      <div class="accordion-body">
+        Livraison standard offerte sous 3-5 jours ouvrés · Livraison express disponible · Retours gratuits sous 30 jours · Échange possible en boutique
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        Entretien du cuir
+        <i class="ti ti-plus"></i>
+      </div>
+      <div class="accordion-body">
+        Nettoyer délicatement avec un chiffon humide · Éviter l'exposition prolongée au soleil · Nourrir avec une crème cuir adaptée · Ranger dans la pochette fournie
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="signal-counter" id="signal-counter">
+  <span class="dot"></span>
+  <span id="signal-text">Signal envoyé — Vue n°1</span>
+</div>
+
+<footer>
+  <span>© 2025 Longchamp — Démo Salesforce</span>
+  <span>Paris · New York · Tokyo · Londres</span>
+</footer>
+
+<script>
+var viewCount = 0;
+var wishlisted = false;
+var currentColor = 'cognac';
+
+var colors = {
+  cognac: { body:'#c4874a', border:'#d4a96a', handle:'#c4874a', name:'Cognac', title:'Le Roseau Top Handle<br>Cuir Cognac', price:'595 €' },
+  noir:   { body:'#2a2a22', border:'#666',    handle:'#444',    name:'Noir',   title:'Le Roseau Top Handle<br>Cuir Noir',   price:'595 €' },
+  ecru:   { body:'#e8dcc8', border:'#c8b89a', handle:'#c8b89a', name:'Écru',   title:'Le Roseau Top Handle<br>Cuir Écru',   price:'595 €' },
+  marine: { body:'#3a3a5a', border:'#6a6a9a', handle:'#5a5a8a', name:'Marine', title:'Le Roseau Top Handle<br>Cuir Marine', price:'595 €' },
+  bordeaux:{body:'#7a4a3a', border:'#a06a5a', handle:'#8a5a4a', name:'Bordeaux',title:'Le Roseau Top Handle<br>Cuir Bordeaux',price:'595 €'}
+};
+
+// Read URL param for initial color
+var urlColor = new URLSearchParams(window.location.search).get('color');
+if (urlColor && colors[urlColor]) { currentColor = urlColor; }
+
+document.addEventListener('DOMContentLoaded', function() {
+  applyColor(currentColor);
+  // Sync active swatch
+  document.querySelectorAll('.swatch').forEach(function(s) {
+    s.classList.toggle('active', s.title.toLowerCase() === colors[currentColor].name.toLowerCase());
+  });
+  // Fire first page view event
+  setTimeout(function() { trackEvent('page_view'); }, 400);
+});
+
+function applyColor(c) {
+  var d = colors[c];
+  if (!d) return;
+  document.getElementById('bag-body').setAttribute('fill', d.body);
+  document.getElementById('bag-border').setAttribute('stroke', d.border);
+  document.getElementById('bag-hl').setAttribute('stroke', d.handle);
+  document.getElementById('bag-hr').setAttribute('stroke', d.handle);
+  document.getElementById('t0-body').setAttribute('fill', d.body);
+  document.getElementById('product-title').innerHTML = d.title;
+  document.getElementById('price-display').textContent = d.price;
+  document.getElementById('color-name').textContent = d.name;
+  document.getElementById('breadcrumb-text').textContent = 'Top Handle ' + d.name;
+}
+
+function switchColor(c, el) {
+  currentColor = c;
+  document.querySelectorAll('.swatch').forEach(function(s) { s.classList.remove('active'); });
+  el.classList.add('active');
+  applyColor(c);
+  trackEvent('color_change');
+  showToast('Coloris ' + colors[c].name + ' sélectionné');
+}
+
+function setThumb(i) {
+  document.querySelectorAll('.thumb').forEach(function(t, idx) { t.classList.toggle('active', idx === i); });
+  trackEvent('gallery_view');
+}
+
+function toggleWishlist() {
+  wishlisted = !wishlisted;
+  var btn = document.getElementById('wishlist-btn');
+  var icon = document.getElementById('wishlist-icon');
+  var txt = document.getElementById('wishlist-text');
+  if (wishlisted) {
+    btn.classList.add('wishlisted');
+    icon.className = 'ti ti-heart-filled';
+    txt.textContent = 'Ajouté à ma wishlist';
+    var nh = document.getElementById('nav-heart');
+    if (nh) nh.style.color = '#b8935a';
+    showToast('Roseau Cognac ajouté à votre wishlist ♥');
+    trackEvent('wishlist_add');
+  } else {
+    btn.classList.remove('wishlisted');
+    icon.className = 'ti ti-heart';
+    txt.textContent = 'Ajouter à ma wishlist';
+    trackEvent('wishlist_remove');
+  }
+}
+
+function toggleAccordion(header) {
+  var body = header.nextElementSibling;
+  var icon = header.querySelector('i');
+  body.classList.toggle('open');
+  icon.className = body.classList.contains('open') ? 'ti ti-minus' : 'ti ti-plus';
+}
+
+// ── DATA CLOUD TRACKING ─────────────────────────────────────────────────────
+var DC_ENDPOINT = ''; // À remplir avec l'URL Ingestion API Data Cloud
+var DC_SOURCE   = 'longchamp_web';
+var PROFILE_ID  = 'sophie.martin@longchamp-demo.com'; // ID client Sophie pour la démo
+
+function trackEvent(eventType) {
+  viewCount++;
+  updateSignalBadge(eventType);
+
+  var payload = {
+    data: [{
+      eventType: eventType,
+      profileId: PROFILE_ID,
+      productId: 'roseau-top-handle-' + currentColor,
+      productName: 'Le Roseau Top Handle',
+      coloris: colors[currentColor] ? colors[currentColor].name : currentColor,
+      source: DC_SOURCE,
+      viewCount: viewCount,
+      wishlisted: wishlisted,
+      timestamp: new Date().toISOString(),
+      sessionId: getSessionId()
+    }]
+  };
+
+  if (DC_ENDPOINT) {
+    fetch(DC_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).catch(function(e) { console.log('DC event:', payload); });
+  } else {
+    console.log('[Data Cloud Event]', payload.data[0]);
+  }
+}
+
+function updateSignalBadge(eventType) {
+  var counter = document.getElementById('signal-counter');
+  var txt = document.getElementById('signal-text');
+  var labels = {
+    page_view:    'Vue produit',
+    color_change: 'Changement coloris',
+    gallery_view: 'Vue galerie',
+    wishlist_add: 'Ajout wishlist ♥',
+    wishlist_remove: 'Retrait wishlist'
+  };
+  txt.textContent = (labels[eventType] || eventType) + ' — vue n°' + viewCount;
+  counter.classList.add('visible');
+
+  var area = document.getElementById('signal-area');
+  if (viewCount >= 2) {
+    area.innerHTML = '<div class="signal-badge"><span class="signal-dot"></span>Signal Data Cloud · Vue n°' + viewCount + '</div>';
+  }
+}
+
+function getSessionId() {
+  if (!sessionStorage.getItem('lc_session')) {
+    sessionStorage.setItem('lc_session', 'sess_' + Date.now());
+  }
+  return sessionStorage.getItem('lc_session');
+}
+</script>
+
+</body>
+</html>

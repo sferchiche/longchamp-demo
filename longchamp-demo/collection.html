@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Longchamp — Collection Le Roseau</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+  <script src="shared.js"></script>
+  <style>
+    .collection-hero {
+      background: var(--lc-cream);
+      padding: 3rem 2.5rem;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      border-bottom: 0.5px solid var(--lc-border);
+    }
+    .collection-hero h1 {
+      font-size: 36px;
+      font-weight: 400;
+      color: var(--lc-black);
+      letter-spacing: 1px;
+    }
+    .collection-hero p {
+      font-size: 13px;
+      color: var(--lc-gray);
+      font-family: 'Arial', sans-serif;
+      max-width: 400px;
+      line-height: 1.8;
+      margin-top: 0.8rem;
+    }
+    .collection-hero-right {
+      font-size: 11px;
+      color: var(--lc-gray);
+      font-family: 'Arial', sans-serif;
+      letter-spacing: 1px;
+      text-align: right;
+    }
+    .filters {
+      display: flex;
+      gap: 0;
+      border-bottom: 0.5px solid var(--lc-border);
+      padding: 0 2.5rem;
+      background: var(--lc-light);
+    }
+    .filter-btn {
+      padding: 14px 1.5rem;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-family: 'Arial', sans-serif;
+      color: var(--lc-gray);
+      background: none;
+      border: none;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+    .filter-btn:hover { color: var(--lc-black); }
+    .filter-btn.active { color: var(--lc-black); border-bottom-color: var(--lc-black); }
+
+    .products-container { padding: 0 2.5rem; }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-left: 0.5px solid var(--lc-border);
+      border-top: 0.5px solid var(--lc-border);
+      margin-top: 2rem;
+    }
+    .product-card {
+      border-right: 0.5px solid var(--lc-border);
+      border-bottom: 0.5px solid var(--lc-border);
+      padding: 1.8rem 1.5rem 1.4rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      text-decoration: none;
+      display: block;
+      color: inherit;
+    }
+    .product-card:hover { background: var(--lc-cream); }
+    .product-img {
+      width: 100%;
+      aspect-ratio: 1;
+      background: var(--lc-cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.2rem;
+    }
+    .product-name { font-size: 14px; color: var(--lc-black); font-family: 'Arial', sans-serif; letter-spacing: 0.5px; margin-bottom: 4px; }
+    .product-sub { font-size: 11px; color: var(--lc-gray); font-family: 'Arial', sans-serif; margin-bottom: 8px; }
+    .product-price { font-size: 14px; color: var(--lc-black); font-family: 'Arial', sans-serif; }
+    .product-tag {
+      display: inline-block;
+      font-size: 9px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      font-family: 'Arial', sans-serif;
+      margin-bottom: 8px;
+    }
+    .tag-new { background: var(--lc-black); color: #fff; }
+    .tag-iconic { background: var(--lc-gold); color: #fff; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">LONGCHAMP</a>
+  <div class="nav-links">
+    <a href="collection.html" class="active">Maroquinerie</a>
+    <a href="savoir-faire.html">Savoir-faire</a>
+    <a href="#">Nouveautés</a>
+    <a href="#">Boutiques</a>
+  </div>
+  <div class="nav-right">
+    <a href="#"><i class="ti ti-search nav-icon"></i></a>
+    <a href="#"><i class="ti ti-user nav-icon"></i></a>
+    <a href="#"><i class="ti ti-heart nav-icon"></i></a>
+    <a href="#"><i class="ti ti-shopping-bag nav-icon"></i></a>
+  </div>
+</nav>
+
+<div class="breadcrumb">
+  <a href="index.html">Accueil</a> &nbsp;/&nbsp; <span>Le Roseau — Collection cuir</span>
+</div>
+
+<div class="collection-hero">
+  <div>
+    <h1>Le Roseau</h1>
+    <p>Maroquinerie en cuir de vachette, fermoir bambou signature. Une ligne iconique qui réinterprète l'élégance française saison après saison.</p>
+  </div>
+  <div class="collection-hero-right">
+    <div>18 modèles</div>
+    <div style="color:var(--lc-gold);margin-top:4px;">Nouvelle collection disponible</div>
+  </div>
+</div>
+
+<div class="filters">
+  <button class="filter-btn active">Tous les modèles</button>
+  <button class="filter-btn">Top Handle</button>
+  <button class="filter-btn">Cabas</button>
+  <button class="filter-btn">Bandoulière</button>
+  <button class="filter-btn">Pochette</button>
+</div>
+
+<div class="products-container">
+  <div class="products-grid">
+
+    <a href="product.html?color=cognac" class="product-card">
+      <div class="product-tag tag-iconic">Iconique</div>
+      <div class="product-img">
+        <svg width="140" height="158" viewBox="0 0 140 158">
+          <rect x="16" y="42" width="108" height="98" rx="8" fill="#c4874a"/>
+          <rect x="16" y="42" width="108" height="98" rx="8" fill="none" stroke="#d4a96a" stroke-width="1.2"/>
+          <rect x="42" y="18" width="24" height="32" rx="5" fill="none" stroke="#c4874a" stroke-width="2"/>
+          <rect x="74" y="18" width="24" height="32" rx="5" fill="none" stroke="#c4874a" stroke-width="2"/>
+          <ellipse cx="70" cy="65" rx="14" ry="9" fill="#1a1a18"/>
+          <rect x="59" y="61" width="22" height="6" rx="3" fill="#d4a96a"/>
+          <line x1="24" y1="100" x2="116" y2="100" stroke="#d4a96a" stroke-width="0.5" opacity="0.4"/>
+          <text x="70" y="122" text-anchor="middle" fill="#faf8f4" font-size="8" font-family="Arial" letter-spacing="2">LONGCHAMP</text>
+        </svg>
+      </div>
+      <div class="product-name">Le Roseau Top Handle</div>
+      <div class="product-sub">Cuir de vachette · Cognac</div>
+      <div class="product-price">595 €</div>
+    </a>
+
+    <a href="product.html?color=noir" class="product-card">
+      <div class="product-tag tag-iconic">Iconique</div>
+      <div class="product-img">
+        <svg width="140" height="158" viewBox="0 0 140 158">
+          <rect x="16" y="42" width="108" height="98" rx="8" fill="#2a2a22"/>
+          <rect x="16" y="42" width="108" height="98" rx="8" fill="none" stroke="#555" stroke-width="1.2"/>
+          <rect x="42" y="18" width="24" height="32" rx="5" fill="none" stroke="#444" stroke-width="2"/>
+          <rect x="74" y="18" width="24" height="32" rx="5" fill="none" stroke="#444" stroke-width="2"/>
+          <ellipse cx="70" cy="65" rx="14" ry="9" fill="#b8935a"/>
+          <rect x="59" y="61" width="22" height="6" rx="3" fill="#d4a96a"/>
+        </svg>
+      </div>
+      <div class="product-name">Le Roseau Top Handle</div>
+      <div class="product-sub">Cuir de vachette · Noir</div>
+      <div class="product-price">595 €</div>
+    </a>
+
+    <a href="product.html?color=ecru" class="product-card">
+      <div class="product-tag tag-new">Nouveau</div>
+      <div class="product-img">
+        <svg width="140" height="158" viewBox="0 0 140 158">
+          <rect x="16" y="42" width="108" height="98" rx="8" fill="#e8dcc8"/>
+          <rect x="16" y="42" width="108" height="98" rx="8" fill="none" stroke="#c8b89a" stroke-width="1.2"/>
+          <rect x="42" y="18" width="24" height="32" rx="5" fill="none" stroke="#c8b89a" stroke-width="2"/>
+          <rect x="74" y="18" width="24" height="32" rx="5" fill="none" stroke="#c8b89a" stroke-width="2"/>
+          <ellipse cx="70" cy="65" rx="14" ry="9" fill="#8a7a5a"/>
+          <rect x="59" y="61" width="22" height="6" rx="3" fill="#b8a07a"/>
+        </svg>
+      </div>
+      <div class="product-name">Le Roseau Top Handle</div>
+      <div class="product-sub">Cuir de vachette · Écru</div>
+      <div class="product-price">595 €</div>
+    </a>
+
+    <a href="product.html?color=marine" class="product-card">
+      <div class="product-img">
+        <svg width="140" height="158" viewBox="0 0 140 158">
+          <rect x="16" y="42" width="108" height="98" rx="8" fill="#3a3a5a"/>
+          <rect x="16" y="42" width="108" height="98" rx="8" fill="none" stroke="#6a6a9a" stroke-width="1.2"/>
+          <rect x="42" y="18" width="24" height="32" rx="5" fill="none" stroke="#5a5a8a" stroke-width="2"/>
+          <rect x="74" y="18" width="24" height="32" rx="5" fill="none" stroke="#5a5a8a" stroke-width="2"/>
+          <ellipse cx="70" cy="65" rx="14" ry="9" fill="#b8935a"/>
+          <rect x="59" y="61" width="22" height="6" rx="3" fill="#d4a96a"/>
+        </svg>
+      </div>
+      <div class="product-name">Le Roseau Top Handle</div>
+      <div class="product-sub">Cuir de vachette · Marine</div>
+      <div class="product-price">595 €</div>
+    </a>
+
+    <a href="#" class="product-card">
+      <div class="product-img">
+        <svg width="140" height="158" viewBox="0 0 140 158">
+          <rect x="8" y="28" width="124" height="110" rx="8" fill="#7a4a3a"/>
+          <rect x="8" y="28" width="124" height="110" rx="8" fill="none" stroke="#a06a5a" stroke-width="1"/>
+          <line x1="8" y1="80" x2="132" y2="80" stroke="#a06a5a" stroke-width="0.5" opacity="0.5"/>
+          <ellipse cx="70" cy="55" rx="14" ry="9" fill="#1a1a18"/>
+          <rect x="59" y="51" width="22" height="6" rx="3" fill="#d4a96a"/>
+          <text x="70" y="110" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-size="8" font-family="Arial" letter-spacing="1">ROSEAU CABAS</text>
+        </svg>
+      </div>
+      <div class="product-name">Le Roseau Cabas</div>
+      <div class="product-sub">Cuir de vachette · Bordeaux</div>
+      <div class="product-price">650 €</div>
+    </a>
+
+    <a href="#" class="product-card">
+      <div class="product-img">
+        <svg width="140" height="158" viewBox="0 0 140 158">
+          <rect x="20" y="35" width="100" height="95" rx="8" fill="#5a3a2a"/>
+          <rect x="20" y="35" width="100" height="95" rx="8" fill="none" stroke="#8a6a5a" stroke-width="1"/>
+          <rect x="44" y="16" width="22" height="26" rx="4" fill="none" stroke="#8a6a5a" stroke-width="2"/>
+          <rect x="74" y="16" width="22" height="26" rx="4" fill="none" stroke="#8a6a5a" stroke-width="2"/>
+          <ellipse cx="70" cy="58" rx="12" ry="8" fill="#b8935a"/>
+          <rect x="60" y="54" width="20" height="6" rx="3" fill="#d4a96a"/>
+        </svg>
+      </div>
+      <div class="product-name">Le Roseau Essential</div>
+      <div class="product-sub">Cuir de vachette · Chocolat</div>
+      <div class="product-price">545 €</div>
+    </a>
+
+  </div>
+</div>
+
+<footer>
+  <span>© 2025 Longchamp — Démo Salesforce</span>
+  <span>Paris · New York · Tokyo · Londres</span>
+</footer>
+
+</body>
+</html>

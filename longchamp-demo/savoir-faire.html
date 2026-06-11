@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Longchamp — Notre savoir-faire</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+  <script src="shared.js"></script>
+  <style>
+    .sf-hero {
+      background: var(--lc-black);
+      padding: 5rem 2.5rem;
+      text-align: center;
+      border-bottom: 0.5px solid #2a2a20;
+    }
+    .sf-hero-eyebrow {
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--lc-gold);
+      font-family: 'Arial', sans-serif;
+      margin-bottom: 1.2rem;
+    }
+    .sf-hero h1 {
+      font-size: 44px;
+      font-weight: 400;
+      color: #fff;
+      letter-spacing: 2px;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+    .sf-hero p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.9;
+      font-family: 'Arial', sans-serif;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .timeline {
+      padding: 4rem 2.5rem;
+    }
+    .timeline-title {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--lc-gray);
+      font-family: 'Arial', sans-serif;
+      margin-bottom: 3rem;
+      text-align: center;
+    }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 2rem;
+      margin-bottom: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 0.5px solid var(--lc-border);
+      align-items: start;
+    }
+    .timeline-item:last-child { border-bottom: none; }
+    .timeline-year {
+      font-size: 28px;
+      color: var(--lc-gold);
+      font-family: 'Georgia', serif;
+      font-weight: 400;
+      line-height: 1;
+      padding-top: 4px;
+    }
+    .timeline-content h3 {
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--lc-black);
+      margin-bottom: 8px;
+    }
+    .timeline-content p {
+      font-size: 13px;
+      color: var(--lc-gray);
+      line-height: 1.8;
+      font-family: 'Arial', sans-serif;
+    }
+
+    .craft-section {
+      background: var(--lc-cream);
+      padding: 4rem 2.5rem;
+      border-top: 0.5px solid var(--lc-border);
+      border-bottom: 0.5px solid var(--lc-border);
+    }
+    .craft-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 2.5rem;
+    }
+    .craft-card {
+      background: var(--lc-light);
+      border: 0.5px solid var(--lc-border);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .craft-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--lc-black);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .craft-icon i { color: var(--lc-gold); font-size: 22px; }
+    .craft-card h4 {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--lc-black);
+      letter-spacing: 1px;
+    }
+    .craft-card p {
+      font-size: 12px;
+      color: var(--lc-gray);
+      line-height: 1.8;
+      font-family: 'Arial', sans-serif;
+    }
+
+    .fermoir-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 420px;
+    }
+    .fermoir-left {
+      background: var(--lc-black);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem;
+    }
+    .fermoir-right {
+      padding: 3.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.2rem;
+      border-top: 0.5px solid var(--lc-border);
+    }
+    .fermoir-right .eyebrow {
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: var(--lc-gold);
+      text-transform: uppercase;
+      font-family: 'Arial', sans-serif;
+    }
+    .fermoir-right h2 {
+      font-size: 30px;
+      font-weight: 400;
+      color: var(--lc-black);
+      line-height: 1.3;
+    }
+    .fermoir-right p {
+      font-size: 13px;
+      color: var(--lc-gray);
+      line-height: 1.9;
+      font-family: 'Arial', sans-serif;
+    }
+
+    .cuir-band {
+      background: var(--lc-cream);
+      border-top: 0.5px solid var(--lc-border);
+      border-bottom: 0.5px solid var(--lc-border);
+      padding: 3rem 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr 3px 1fr 3px 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    .cuir-band-divider { background: var(--lc-border); height: 60px; }
+    .cuir-stat { text-align: center; }
+    .cuir-stat .number { font-size: 36px; color: var(--lc-black); font-family: 'Georgia', serif; }
+    .cuir-stat .label {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--lc-gray);
+      font-family: 'Arial', sans-serif;
+      margin-top: 6px;
+    }
+
+    .cta-section {
+      padding: 4rem 2.5rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .cta-section h2 { font-size: 28px; font-weight: 400; color: var(--lc-black); }
+    .cta-section p { font-size: 13px; color: var(--lc-gray); font-family: 'Arial', sans-serif; max-width: 400px; line-height: 1.8; }
+    .cta-buttons { display: flex; gap: 1rem; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">LONGCHAMP</a>
+  <div class="nav-links">
+    <a href="collection.html">Maroquinerie</a>
+    <a href="savoir-faire.html" class="active">Savoir-faire</a>
+    <a href="#">Nouveautés</a>
+    <a href="#">Boutiques</a>
+  </div>
+  <div class="nav-right">
+    <a href="#"><i class="ti ti-search nav-icon"></i></a>
+    <a href="#"><i class="ti ti-user nav-icon"></i></a>
+    <a href="#"><i class="ti ti-heart nav-icon"></i></a>
+    <a href="#"><i class="ti ti-shopping-bag nav-icon"></i></a>
+  </div>
+</nav>
+
+<div class="breadcrumb">
+  <a href="index.html">Accueil</a> &nbsp;/&nbsp; <span>Notre savoir-faire</span>
+</div>
+
+<div class="sf-hero">
+  <div class="sf-hero-eyebrow">Maison fondée en 1948 · Paris</div>
+  <h1>L'art de la<br>maroquinerie française</h1>
+  <p>Chaque sac Longchamp est l'expression d'un savoir-faire transmis de génération en génération — cuirs sélectionnés à la main, assemblages précis, finitions soignées jusqu'au dernier point.</p>
+</div>
+
+<div class="cuir-band">
+  <div class="cuir-stat">
+    <div class="number">1948</div>
+    <div class="label">Fondation à Paris</div>
+  </div>
+  <div class="cuir-band-divider"></div>
+  <div class="cuir-stat">
+    <div class="number">75+</div>
+    <div class="label">Années de savoir-faire</div>
+  </div>
+  <div class="cuir-band-divider"></div>
+  <div class="cuir-stat">
+    <div class="number">100%</div>
+    <div class="label">Cuir sélectionné à la main</div>
+  </div>
+</div>
+
+<div class="fermoir-section">
+  <div class="fermoir-left">
+    <svg width="200" height="220" viewBox="0 0 200 220">
+      <rect x="30" y="55" width="140" height="130" rx="10" fill="#b8935a" opacity="0.12" stroke="#d4a96a" stroke-width="0.5"/>
+      <rect x="46" y="70" width="108" height="100" rx="8" fill="#b8935a" opacity="0.25"/>
+      <rect x="62" y="85" width="76" height="70" rx="6" fill="#b8935a"/>
+      <rect x="62" y="85" width="76" height="70" rx="6" fill="none" stroke="#d4a96a" stroke-width="1.5"/>
+      <ellipse cx="100" cy="108" rx="18" ry="12" fill="#1a1a18"/>
+      <rect x="85" y="103" width="30" height="8" rx="4" fill="#d4a96a"/>
+      <line x1="70" y1="136" x2="130" y2="136" stroke="#d4a96a" stroke-width="0.5" opacity="0.4"/>
+      <text x="100" y="156" text-anchor="middle" fill="#faf8f4" font-size="9" font-family="Arial" letter-spacing="2">LONGCHAMP</text>
+      <circle cx="100" cy="108" r="22" fill="none" stroke="#d4a96a" stroke-width="0.5" stroke-dasharray="3,3" opacity="0.5"/>
+      <text x="100" y="192" text-anchor="middle" fill="rgba(184,147,90,0.6)" font-size="9" font-family="Arial" letter-spacing="3">FERMOIR BAMBOU</text>
+    </svg>
+  </div>
+  <div class="fermoir-right">
+    <div class="eyebrow">La signature Longchamp</div>
+    <h2>Le fermoir<br>bambou</h2>
+    <p>Pièce maîtresse de la ligne Roseau, le fermoir bambou est façonné à la main dans notre atelier. Sa forme organique, inspirée de la nature, contraste délibérément avec les lignes épurées du cuir — une tension entre le naturel et le construit qui définit l'identité de la maison.</p>
+    <p>Chaque fermoir est laqué en noir, poli, et monté à la main. Aucun deux n'est identique.</p>
+  </div>
+</div>
+
+<div class="craft-section">
+  <div style="font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--lc-gray);font-family:'Arial',sans-serif;text-align:center;">Les étapes de fabrication</div>
+  <div class="craft-grid">
+    <div class="craft-card">
+      <div class="craft-icon"><i class="ti ti-droplet" aria-hidden="true"></i></div>
+      <h4>Sélection du cuir</h4>
+      <p>Chaque peau de vachette est inspectée à la main pour son grain, sa souplesse et son homogénéité. Seuls 30% des peaux sélectionnées passent nos critères de qualité.</p>
+    </div>
+    <div class="craft-card">
+      <div class="craft-icon"><i class="ti ti-cut" aria-hidden="true"></i></div>
+      <h4>Découpe & assemblage</h4>
+      <p>Les pièces sont découpées au millimètre par nos artisans. L'assemblage respecte le sens du grain pour garantir une tenue dans le temps et une uniformité visuelle parfaite.</p>
+    </div>
+    <div class="craft-card">
+      <div class="craft-icon"><i class="ti ti-needle" aria-hidden="true"></i></div>
+      <h4>Couture main</h4>
+      <p>Les finitions — bords, bordures, coutures apparentes — sont réalisées à la main. Une technique héritée de la sellerie française, adaptée aux exigences de la maroquinerie contemporaine.</p>
+    </div>
+  </div>
+</div>
+
+<div class="timeline">
+  <div class="timeline-title">Une histoire française</div>
+  <div class="timeline-item">
+    <div class="timeline-year">1948</div>
+    <div class="timeline-content">
+      <h3>La fondation</h3>
+      <p>Jean Cassegrain fonde Longchamp à Paris. La maison commence par habiller les pipes de cuir avant de se tourner vers la maroquinerie fine — une reconversion qui marque le début d'une aventure artisanale unique.</p>
+    </div>
+  </div>
+  <div class="timeline-item">
+    <div class="timeline-year">1971</div>
+    <div class="timeline-content">
+      <h3>Le premier sac</h3>
+      <p>Longchamp crée son premier sac à main en cuir. L'ADN est posé : lignes épurées, cuir de qualité, fermoir distinctif. Une approche qui restera constante pendant plus de cinquante ans.</p>
+    </div>
+  </div>
+  <div class="timeline-item">
+    <div class="timeline-year">1993</div>
+    <div class="timeline-content">
+      <h3>Le Pliage</h3>
+      <p>Naissance du Pliage, le sac qui deviendra l'un des plus vendus au monde. Sa toile légère et pliable redéfinit ce qu'un sac peut être — fonctionnel, accessible, iconique.</p>
+    </div>
+  </div>
+  <div class="timeline-item">
+    <div class="timeline-year">2000s</div>
+    <div class="timeline-content">
+      <h3>Le Roseau</h3>
+      <p>La ligne Roseau s'impose comme le flagship cuir de la maison. Fermoir bambou, poignées rigides, silhouette structurée — une proposition haut de gamme qui incarne la montée en gamme de Longchamp.</p>
+    </div>
+  </div>
+</div>
+
+<div class="cta-section">
+  <h2>Découvrir la collection</h2>
+  <p>Retrouvez toute la ligne Le Roseau — cuir de vachette, cinq coloris, fabriqué en France.</p>
+  <div class="cta-buttons">
+    <a href="collection.html" class="btn-primary">Voir la collection</a>
+    <a href="product.html?color=cognac" class="btn-outline">Le Roseau Cognac</a>
+  </div>
+</div>
+
+<footer>
+  <span>© 2025 Longchamp — Démo Salesforce</span>
+  <span>Paris · New York · Tokyo · Londres</span>
+</footer>
+
+<script>
+// Track page view for savoir-faire
+document.addEventListener('DOMContentLoaded', function() {
+  console.log('[Data Cloud Event] page_view — savoir-faire — sophie.martin@longchamp-demo.com');
+});
+</script>
+
+</body>
+</html>
